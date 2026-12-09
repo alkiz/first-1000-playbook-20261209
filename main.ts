@@ -10,5 +10,10 @@ const playbook = [
   "Take 50% by bank transfer before delivery and 50% on handover, so cash lands inside the week; if fewer than eight buy, you still keep a reusable demo and a list of warm leads for week two.",
 ].join(" ");
 
+// The gate allows 1..900 characters; fail loudly rather than enter invalid.
+if (playbook.length < 1 || playbook.length > 900) {
+  throw new Error(`playbook is ${playbook.length} characters, outside 1..900`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", playbook + "\n", "utf8");
